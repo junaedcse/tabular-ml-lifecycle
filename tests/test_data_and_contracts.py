@@ -18,7 +18,7 @@ def test_contract_passes_clean_and_blocks_bad(df: pd.DataFrame) -> None:
     bad = df.head(100).copy()
     bad.loc[bad.index[:3], "carrier"] = "Nope"
     bad.loc[bad.index[:2], "weight_kg"] = -1
-    bad.loc[:, "warehouse_load_pct"] = None
+    bad.loc[:, "warehouse_load_pct"] = float("nan")
     rep = validate(bad.drop(columns=["promised_days"]))
     msgs = " ".join(rep.errors)
     assert not rep.ok
