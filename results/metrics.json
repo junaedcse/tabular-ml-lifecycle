@@ -1,0 +1,262 @@
+{
+  "rows": 36000,
+  "late_rate": 0.2594,
+  "candidates": {
+    "baseline_prior": {
+      "val_roc_auc": 0.5,
+      "val_pr_auc": 0.2238,
+      "val_brier": 0.1741,
+      "val_ece": 0.0194,
+      "val_cost_per_shipment": 1.1644,
+      "val_threshold": 0.01,
+      "test_roc_auc": 0.5,
+      "test_pr_auc": 0.1933,
+      "test_brier": 0.156,
+      "test_ece": 0.0111,
+      "test_cost_per_shipment": 1.2101,
+      "test_threshold": 0.01
+    },
+    "logistic_regression": {
+      "val_roc_auc": 0.7493,
+      "val_pr_auc": 0.4924,
+      "val_brier": 0.1469,
+      "val_ece": 0.0183,
+      "val_cost_per_shipment": 1.0754,
+      "val_threshold": 0.06,
+      "test_roc_auc": 0.7626,
+      "test_pr_auc": 0.4646,
+      "test_brier": 0.1313,
+      "test_ece": 0.0109,
+      "test_cost_per_shipment": 1.1398,
+      "test_threshold": 0.06
+    },
+    "lightgbm": {
+      "val_roc_auc": 0.7391,
+      "val_pr_auc": 0.4704,
+      "val_brier": 0.1502,
+      "val_ece": 0.0237,
+      "val_cost_per_shipment": 1.0824,
+      "val_threshold": 0.06,
+      "test_roc_auc": 0.7453,
+      "test_pr_auc": 0.4435,
+      "test_brier": 0.1344,
+      "test_ece": 0.0167,
+      "test_cost_per_shipment": 1.1666,
+      "test_threshold": 0.06
+    },
+    "lightgbm_calibrated": {
+      "val_roc_auc": 0.7385,
+      "val_pr_auc": 0.4748,
+      "val_brier": 0.1493,
+      "val_ece": 0.0153,
+      "val_cost_per_shipment": 1.0889,
+      "val_threshold": 0.07,
+      "test_roc_auc": 0.7478,
+      "test_pr_auc": 0.4457,
+      "test_brier": 0.1341,
+      "test_ece": 0.0125,
+      "test_cost_per_shipment": 1.1493,
+      "test_threshold": 0.07
+    }
+  },
+  "selected": "logistic_regression",
+  "gates": [
+    {
+      "candidate": "logistic_regression",
+      "promote": true,
+      "reasons": [
+        "all gates passed"
+      ]
+    },
+    {
+      "month": 7,
+      "candidate": "logistic_regression (retrained)",
+      "promote": false,
+      "reasons": [
+        "ECE 0.057 > 0.05"
+      ],
+      "challenger_holdout": {
+        "roc_auc": 0.7752,
+        "pr_auc": 0.6871,
+        "brier": 0.1859,
+        "ece": 0.0565,
+        "cost_per_shipment": 0.9603,
+        "threshold": 0.07
+      },
+      "champion_holdout": {
+        "roc_auc": 0.7415,
+        "pr_auc": 0.6437,
+        "brier": 0.2068,
+        "ece": 0.1082,
+        "cost_per_shipment": 0.9722,
+        "threshold": 0.06
+      }
+    },
+    {
+      "month": 8,
+      "candidate": "logistic_regression (retrained)",
+      "promote": true,
+      "reasons": [
+        "all gates passed"
+      ],
+      "challenger_holdout": {
+        "roc_auc": 0.7827,
+        "pr_auc": 0.713,
+        "brier": 0.1817,
+        "ece": 0.0267,
+        "cost_per_shipment": 0.909,
+        "threshold": 0.05
+      },
+      "champion_holdout": {
+        "roc_auc": 0.7372,
+        "pr_auc": 0.6582,
+        "brier": 0.2082,
+        "ece": 0.103,
+        "cost_per_shipment": 0.9265,
+        "threshold": 0.06
+      }
+    },
+    {
+      "month": 9,
+      "candidate": "logistic_regression (retrained)",
+      "promote": true,
+      "reasons": [
+        "all gates passed"
+      ],
+      "challenger_holdout": {
+        "roc_auc": 0.789,
+        "pr_auc": 0.6518,
+        "brier": 0.1707,
+        "ece": 0.0177,
+        "cost_per_shipment": 0.9427,
+        "threshold": 0.06
+      },
+      "champion_holdout": {
+        "roc_auc": 0.7862,
+        "pr_auc": 0.6455,
+        "brier": 0.1716,
+        "ece": 0.0247,
+        "cost_per_shipment": 0.9557,
+        "threshold": 0.05
+      }
+    }
+  ],
+  "monitoring": [
+    {
+      "month": 7,
+      "static_auc": 0.7439,
+      "static_cost": 1.0141,
+      "managed_auc": 0.7439,
+      "managed_cost": 1.0141,
+      "max_feature_psi": 1.0199,
+      "retrain_triggered": true,
+      "champion": "logistic_regression@v2"
+    },
+    {
+      "month": 8,
+      "static_auc": 0.7345,
+      "static_cost": 0.9866,
+      "managed_auc": 0.7345,
+      "managed_cost": 0.9866,
+      "max_feature_psi": 0.8951,
+      "retrain_triggered": true,
+      "champion": "logistic_regression@v5"
+    },
+    {
+      "month": 9,
+      "static_auc": 0.7404,
+      "static_cost": 1.0321,
+      "managed_auc": 0.7881,
+      "managed_cost": 0.9501,
+      "max_feature_psi": 0.3127,
+      "retrain_triggered": true,
+      "champion": "logistic_regression@v6"
+    }
+  ],
+  "drift_psi": {
+    "7": {
+      "carrier": 0.2208,
+      "origin_region": 0.0017,
+      "dest_region": 0.0039,
+      "service_level": 0.0035,
+      "distance_km": 0.0063,
+      "weight_kg": 0.0029,
+      "warehouse_load_pct": 0.0715,
+      "weather_severity": 1.0199,
+      "ship_weekday": 0.0025,
+      "promised_days": 0.0004
+    },
+    "8": {
+      "carrier": 0.2089,
+      "origin_region": 0.0015,
+      "dest_region": 0.0043,
+      "service_level": 0.0012,
+      "distance_km": 0.0036,
+      "weight_kg": 0.0054,
+      "warehouse_load_pct": 0.3006,
+      "weather_severity": 0.8951,
+      "ship_weekday": 0.0009,
+      "promised_days": 0.0004
+    },
+    "9": {
+      "carrier": 0.0006,
+      "origin_region": 0.0041,
+      "dest_region": 0.0039,
+      "service_level": 0.0004,
+      "distance_km": 0.0031,
+      "weight_kg": 0.0033,
+      "warehouse_load_pct": 0.3127,
+      "weather_severity": 0.0054,
+      "ship_weekday": 0.0001,
+      "promised_days": 0.0011
+    }
+  },
+  "registry": {
+    "model_versions": 7,
+    "alias_history": [
+      {
+        "alias": "champion",
+        "version": "2",
+        "model": "logistic_regression",
+        "at_month": "6"
+      },
+      {
+        "alias": "challenger",
+        "version": "5",
+        "model": "logistic_regression",
+        "at_month": "7"
+      },
+      {
+        "alias": "challenger",
+        "version": "6",
+        "model": "logistic_regression",
+        "at_month": "8"
+      },
+      {
+        "alias": "champion",
+        "version": "6",
+        "model": "logistic_regression",
+        "at_month": "8"
+      },
+      {
+        "alias": "challenger",
+        "version": "7",
+        "model": "logistic_regression",
+        "at_month": "9"
+      },
+      {
+        "alias": "champion",
+        "version": "7",
+        "model": "logistic_regression",
+        "at_month": "9"
+      }
+    ]
+  },
+  "contract_demo": {
+    "ok": false,
+    "errors": [
+      "carrier: unexpected categories ['UnknownCarrier']",
+      "distance_km: 10 values < 0"
+    ]
+  }
+}
